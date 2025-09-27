@@ -52,20 +52,14 @@ fun AdminLoginScreen(navController: NavHostController) {
                     imageVector = Icons.Default.Settings,
                     contentDescription = null,
                     modifier = Modifier.size(64.dp),
-                    tint = Color(0xFF1976D2)
-                )
-
+                    tint = Color(0xFF1976D2))
                 Spacer(modifier = Modifier.height(16.dp))
-
                 Text(
                     text = "Admin Login",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1976D2)
-                )
-
+                    color = Color(0xFF1976D2))
                 Spacer(modifier = Modifier.height(32.dp))
-
                 OutlinedTextField(
                     value = adminId,
                     onValueChange = { adminId = it },
@@ -74,11 +68,8 @@ fun AdminLoginScreen(navController: NavHostController) {
                         Icon(Icons.Default.Person, contentDescription = null)
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
-                )
-
+                    singleLine = true)
                 Spacer(modifier = Modifier.height(16.dp))
-
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
@@ -88,15 +79,12 @@ fun AdminLoginScreen(navController: NavHostController) {
                     },
                     visualTransformation = PasswordVisualTransformation(),
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
-                )
-
+                    singleLine = true)
                 Spacer(modifier = Modifier.height(24.dp))
-
                 Button(
                     onClick = {
                         isLoading = true
-                        if (adminId == "admin1" && password == "password123") {
+                        if (adminId == "firstadmin" && password == "password") {
                             navController.navigate("admin_home") {
                                 popUpTo("login_selection") { inclusive = true }
                             }
@@ -109,23 +97,18 @@ fun AdminLoginScreen(navController: NavHostController) {
                                     isLoading = false
                                     if (!documents.isEmpty) {
                                         navController.navigate("admin_home") {
-                                            popUpTo("login_selection") { inclusive = true }
-                                        }
+                                            popUpTo("login_selection") { inclusive = true } }
                                     } else {
-                                        message = "Invalid credentials"
-                                    }
-                                }
+                                        message = "Invalid credentials" } }
                                 .addOnFailureListener {
                                     isLoading = false
                                     message = "Login failed" } } },
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = !isLoading && adminId.isNotBlank() && password.isNotBlank()
-                ) {
+                    enabled = !isLoading && adminId.isNotBlank() && password.isNotBlank()) {
                     if (isLoading) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(20.dp),
-                            color = Color.White
-                        )
+                            color = Color.White)
                     } else {
                         Text("Login", fontSize = 16.sp) } }
                 if (message.isNotEmpty()) {
@@ -135,8 +118,6 @@ fun AdminLoginScreen(navController: NavHostController) {
                         color = MaterialTheme.colorScheme.error,
                         textAlign = TextAlign.Center) }
                 Spacer(modifier = Modifier.height(16.dp))
-
                 TextButton(
-                    onClick = { navController.popBackStack() }
-                ) {
+                    onClick = { navController.popBackStack() }) {
                     Text("Back to Selection") } } } } }

@@ -23,7 +23,7 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -45,8 +45,12 @@ android {
     }
     packaging {
         resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-        }
+            excludes += listOf(
+                "/META-INF/AL2.0",
+                "/META-INF/LGPL2.1",
+                "/META-INF/INDEX.LIST",
+                "/META-INF/DEPENDENCIES"
+            )        }
     }
 }
 
@@ -60,7 +64,7 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
 
-    // Firebase BOM - manages all Firebase library versions
+    // Firebase BOM
     implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
     implementation("com.google.firebase:firebase-auth-ktx")
     implementation("com.google.firebase:firebase-firestore-ktx")
@@ -70,16 +74,19 @@ dependencies {
     implementation("com.google.firebase:firebase-appcheck-playintegrity")
     debugImplementation("com.google.firebase:firebase-appcheck-debug")
 
-    // Google Play Services - Required for Phone Auth
+    // Google Play Services
     implementation("com.google.android.gms:play-services-auth:20.7.0")
     implementation("com.google.android.gms:play-services-auth-api-phone:18.0.1")
     implementation("com.google.android.gms:play-services-safetynet:18.0.1")
 
     // Play Integrity API
     implementation("com.google.android.play:integrity:1.2.0")
+    implementation("com.google.auth:google-auth-library-oauth2-http:1.23.0")
 
     // Navigation
     implementation("androidx.navigation:navigation-compose:2.7.6")
+    //webrtc
+    implementation("io.getstream:stream-webrtc-android:1.0.4")
 
     // Permissions
     implementation("com.google.accompanist:accompanist-permissions:0.32.0")
@@ -87,6 +94,7 @@ dependencies {
     // Location Services
     implementation("com.google.android.gms:play-services-location:21.0.1")
     implementation("com.google.android.gms:play-services-maps:18.2.0")
+    implementation("androidx.compose.material:material-icons-extended")
 
     // Networking
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
